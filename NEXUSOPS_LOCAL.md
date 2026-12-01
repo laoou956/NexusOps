@@ -5,11 +5,11 @@
 
 ## 启动
 
-在 `EchoMindFrontend` 目录运行。Docker Desktop 需已启动，`EchoMind/.env` 已配置有效模型凭据。
+在 `NexusOpsFrontend` 目录运行。Docker Desktop 需已启动，`NexusOps/.env` 已配置有效模型凭据。
 `.env` 不提交、不复制到报告，也不输出完整 compose 配置。
 
 ```powershell
-docker compose --env-file ../EchoMind/.env -f docker-compose.yml -f docker-compose.local.yml up -d --build
+docker compose --env-file ../NexusOps/.env -f docker-compose.yml -f docker-compose.local.yml up -d --build
 # 后端重建后，刷新 nginx 对后端地址的解析。
 docker restart ragecho-frontend ragecho-gateway
 Invoke-RestMethod http://localhost:8002/health
@@ -18,14 +18,14 @@ Invoke-RestMethod http://localhost:8002/rag/config
 
 ## 知识库
 
-资料位于 `EchoMind/data/knowledge/nexusops_v1/`：17 篇 Markdown、一个 documents.json。
+资料位于 `NexusOps/data/knowledge/nexusops_v1/`：17 篇 Markdown、一个 documents.json。
 涉及账务、技术、业务运营和治理；补充了实际状态核验、能力边界、人工交接、隐私与重试一致性规则。
 这些是项目演示规范，退款、套餐等需要真实业务负责人确认后才能作为经营承诺。
 不导入问题、参考答案或评分标签，不沿用旧示例未经验证的认证/性能声明。
 
 已入库 17 篇、42 个父子分块：billing 12、technical 14、knowledge 7、governance 9。
 Embedding 使用 SiliconFlow BAAI/bge-m3，1024 维。入库记录见：
-`EchoMind/data/eval/nexusops_stage4_reports/knowledge_ingestion.json`。
+`NexusOps/data/eval/nexusops_stage4_reports/knowledge_ingestion.json`。
 
 资料变更后执行幂等 upsert（不删除集合）：
 
@@ -60,7 +60,7 @@ RAG 分数不能直接当作完整 Agent 系统准确率，意图识别准确率
 
 ## 官方 RAGAS 补充评测
 
-`EchoMind/evaluation/nexusops_ragas_api.py` 使用官方 `ragas==0.4.4`，
+`NexusOps/evaluation/nexusops_ragas_api.py` 使用官方 `ragas==0.4.4`，
 调用本机 API 重新查询，保存完整返回上下文、答案及逐项评分。
 以固定 SHA256 排序选取预留集中的 24 条可回答用例：单集合 12、多文档 8、提示注入 4。
 不包含证据不足问题；不依据模型分数选题；该子集不代表 152 条主评测的全部 RAGAS 成绩。
@@ -69,7 +69,7 @@ RAG 分数不能直接当作完整 Agent 系统准确率，意图识别准确率
 依赖放在独立目录，生产容器不需要安装：
 
 ```powershell
-# 在 EchoMind 目录执行，建议使用独立虚拟环境。
+# 在 NexusOps 目录执行，建议使用独立虚拟环境。
 python -m pip install -r evaluation/requirements-ragas.txt
 python evaluation/nexusops_ragas_api.py
 ```

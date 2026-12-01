@@ -20,21 +20,21 @@ dist/
 
 # === Node / Frontend ===
 node_modules/
-EchoMindFrontend/dist/
-EchoMindFrontend/.vite/
+NexusOpsFrontend/dist/
+NexusOpsFrontend/.vite/
 
 # === Runtime Data, Logs & Local Caches ===
 logs/
 *.log
 *.sqlite3
-EchoMind/data/chroma/
-EchoMind/data/eval/history/
+NexusOps/data/chroma/
+NexusOps/data/eval/history/
 # Raw per-case JSONL dumps (>1MB each); keep RUN_SUMMARY.md & report.json
-EchoMind/data/eval/nexusops_stage4_reports/*/details.jsonl
-EchoMind/data/eval/nexusops_stage4_reports/ragas_optional_installed.txt
+NexusOps/data/eval/nexusops_stage4_reports/*/details.jsonl
+NexusOps/data/eval/nexusops_stage4_reports/ragas_optional_installed.txt
 
 # === Personal Study / Course Notes (kept locally, excluded from GitHub) ===
-EchoMind/wiki/
+NexusOps/wiki/
 
 # === IDE & OS ===
 .idea/

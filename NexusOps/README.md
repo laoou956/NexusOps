@@ -153,18 +153,18 @@ docker compose -f docker-compose.yml -f docker-compose.web.yml up -d --build
 
 ```text
 同一个父目录/
-  EchoMind/           Python 后端，.env 放在这里
-  EchoMindFrontend/   Web 前端及全栈 Compose
+  NexusOps/           Python 后端，.env 放在这里
+  NexusOpsFrontend/   Web 前端及全栈 Compose
   EchoMindJava/       Java 后端及其 .env
 ```
 
-先按各项目说明配置环境，再在 `EchoMindFrontend` 目录执行：
+先按各项目说明配置环境，再在 `NexusOpsFrontend` 目录执行：
 
 ```bash
-docker compose --env-file ../EchoMind/.env up -d --build
+docker compose --env-file ../NexusOps/.env up -d --build
 ```
 
-该部署的前端默认入口为 `http://localhost:5174`，也可经网关 `http://localhost` 访问。Python 服务名为 `echomind-python`，通过 `env_file` 读取 `../EchoMind/.env`；命令中的 `--env-file` 同时让 Compose 插值使用该文件里的 Redis 密码等值。
+该部署的前端默认入口为 `http://localhost:5174`，也可经网关 `http://localhost` 访问。Python 服务名为 `echomind-python`，通过 `env_file` 读取 `../NexusOps/.env`；命令中的 `--env-file` 同时让 Compose 插值使用该文件里的 Redis 密码等值。
 
 两套 Compose 会使用重叠的端口和容器名，选择一种运行。切换部署方式前停止原来的那套；两套 Compose 的数据卷也相互独立，不会自动搬迁知识库和会话数据。
 
@@ -216,7 +216,7 @@ docker compose up -d --build echomind
 从前端目录部署时，使用对应的服务名和配置来源：
 
 ```bash
-docker compose --env-file ../EchoMind/.env up -d --build --force-recreate echomind-python
+docker compose --env-file ../NexusOps/.env up -d --build --force-recreate echomind-python
 ```
 
 <a id="intent-embedding-setup"></a>
@@ -236,7 +236,7 @@ docker compose --env-file ../EchoMind/.env up -d --build --force-recreate echomi
 
 1. 在[硅基流动中国站控制台](https://cloud.siliconflow.cn/)注册或登录，按平台要求开通账号。
 2. 进入 API 密钥管理，创建 Key，并确认账号可使用 `BAAI/bge-m3`。
-3. 在 **EchoMind/.env** 中填写：
+3. 在 **NexusOps/.env** 中填写：
 
 ```dotenv
 INTENT_EMBEDDING_PROVIDER=auto

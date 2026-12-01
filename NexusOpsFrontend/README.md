@@ -5,7 +5,7 @@
 项目目录：
 
 ```text
-./EchoMindFrontend
+./NexusOpsFrontend
 ```
 
 ## 功能
@@ -63,17 +63,17 @@ npm run dev
 
 ## Docker 部署
 
-先分别配置 `../EchoMind/.env` 和 `../EchoMindJava/.env`，再启动完整服务：
+先分别配置 `../NexusOps/.env` 和 `../NexusOpsJava/.env`，再启动完整服务：
 
 ```bash
 docker compose up -d --build
 ```
 
-前提是 `EchoMindFrontend` 的父目录下有这三个目录：
+前提是 `NexusOpsFrontend` 的父目录下有这三个目录：
 
 ```text
-../EchoMind
-../EchoMindJava
+../NexusOps
+../NexusOpsJava
 ./
 ```
 

@@ -21,8 +21,8 @@ RAG-ECHO 将企业级多 Agent 编排中枢（EchoMind / NexusOps）与评估驱
 
 ```mermaid
 flowchart TB
-    UI["Vue 3 前端 (EchoMindFrontend)"] --> GW["Nginx Gateway (:8088)"]
-    GW --> API["FastAPI 服务 (EchoMind/api/main.py :8000)"]
+    UI["Vue 3 前端 (NexusOpsFrontend)"] --> GW["Nginx Gateway (:8088)"]
+    GW --> API["FastAPI 服务 (NexusOps/api/main.py :8000)"]
 
     API --> ORCH["多 Agent 编排器<br/>IntentRecognizer · Parallel Router · Composer"]
     API --> RAG["DeepRAG 四阶段引擎<br/>Parser · Parent-Child · Hybrid RRF · Rerank<br/>Self-RAG · CRAG · Adaptive · Agentic"]
@@ -39,7 +39,7 @@ flowchart TB
 
 ## 评测摘要
 
-详细评测方法、样本划分、失败明细与局限性见 [RUN_SUMMARY.md](EchoMind/data/eval/nexusops_stage4_reports/RUN_SUMMARY.md) 与 [NEXUSOPS_LOCAL.md](NEXUSOPS_LOCAL.md)。
+详细评测方法、样本划分、失败明细与局限性见 [RUN_SUMMARY.md](NexusOps/data/eval/nexusops_stage4_reports/RUN_SUMMARY.md) 与 [NEXUSOPS_LOCAL.md](NEXUSOPS_LOCAL.md)。
 
 | 评测项 | 数据集与配置 | 关键指标 |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ flowchart TB
 
 ```text
 RAG-ECHO/
-├── EchoMind/                     # Python 后端（FastAPI + 多 Agent + DeepRAG + Milvus）
+├── NexusOps/                     # Python 后端（FastAPI + 多 Agent + DeepRAG + Milvus）
 │   ├── agents/                   # 多 Agent 编排器、角色契约与共享 RAG 工具
 │   ├── api/                      # FastAPI 入口、SSE 流式对话与 DeepRAG / 知识库路由
 │   ├── config/                   # DeepRAG 阶段配置、MCP 服务清单、Prometheus/Nginx 配置
@@ -77,7 +77,7 @@ RAG-ECHO/
 │   ├── docker-compose.yml        # 纯后端编排（API + Milvus + etcd + Redis + Prometheus）
 │   ├── .env.example
 │   └── requirements.txt
-├── EchoMindFrontend/             # Vue 3 + Vite 前端与全栈 Docker Compose
+├── NexusOpsFrontend/             # Vue 3 + Vite 前端与全栈 Docker Compose
 │   ├── src/
 │   ├── docker/
 │   ├── Dockerfile
@@ -95,11 +95,11 @@ RAG-ECHO/
 ### 1. 准备环境变量
 
 ```bash
-cd EchoMind
+cd NexusOps
 cp .env.example .env
 ```
 
-编辑 `EchoMind/.env`，填写以下核心配置（`.env` 已被 `.gitignore` 忽略，**切勿提交到 Git**）：
+编辑 `NexusOps/.env`，填写以下核心配置（`.env` 已被 `.gitignore` 忽略，**切勿提交到 Git**）：
 
 - `ANTHROPIC_API_KEY` / `ANTHROPIC_BASE_URL` / `ANTHROPIC_MODEL`（兼容 Anthropic / DeepSeek / 百炼代理）
 - `DEEPRAG_EMBEDDING_PROVIDER`：`ollama`（`nomic-embed-text`，768 维）、`siliconflow`（`BAAI/bge-m3`，1024 维）或 `auto`
@@ -108,8 +108,8 @@ cp .env.example .env
 ### 2. 启动全栈服务（推荐）
 
 ```bash
-cd EchoMindFrontend
-docker compose --env-file ../EchoMind/.env up -d --build
+cd NexusOpsFrontend
+docker compose --env-file ../NexusOps/.env up -d --build
 ```
 
 - Web 入口：`http://localhost:8088`
@@ -121,7 +121,7 @@ docker compose --env-file ../EchoMind/.env up -d --build
 ### 3. 纯后端启动
 
 ```bash
-cd EchoMind
+cd NexusOps
 docker compose up -d --build
 ```
 
@@ -149,7 +149,7 @@ docker compose up -d --build
 ## 运行测试
 
 ```bash
-cd EchoMind
+cd NexusOps
 
 # RAG-ECHO 融合、Self-RAG 门控与 Stage 4 评测测试（26 项）
 pytest tests/test_rag_echo_integration.py \

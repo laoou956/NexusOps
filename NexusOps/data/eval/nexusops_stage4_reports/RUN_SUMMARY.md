@@ -14,7 +14,7 @@
 
 ## 知识库
 
-资料：`EchoMind/data/knowledge/nexusops_v1/`，17篇Markdown与documents.json。
+资料：`NexusOps/data/knowledge/nexusops_v1/`，17篇Markdown与documents.json。
 使用 SiliconFlow BAAI/bge-m3，1024维，父子分块，共42块。
 
 | 领域 | 集合 | 文档 | 分块 |

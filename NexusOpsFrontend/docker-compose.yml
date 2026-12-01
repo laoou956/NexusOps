@@ -5,14 +5,14 @@ name: rag-echo
 services:
   echomind-python:
     build:
-      context: ../EchoMind
+      context: ../NexusOps
       dockerfile: Dockerfile
       target: production
     container_name: ragecho-python
     ports:
       - "127.0.0.1:8000:8000"
     env_file:
-      - ../EchoMind/.env
+      - ../NexusOps/.env
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:-echomind123}
       REDIS_URL: redis://:${REDIS_PASSWORD:-echomind123}@redis:6379/0
@@ -22,8 +22,8 @@ services:
       ECHOMIND_SKILLS_DIR: /app/skills
     volumes:
       - ragecho-python-data:/app/data
-      - ../EchoMind/skills:/app/skills
-      - ../EchoMind/config/mcp_servers.json:/app/config/mcp_servers.json:ro
+      - ../NexusOps/skills:/app/skills
+      - ../NexusOps/config/mcp_servers.json:/app/config/mcp_servers.json:ro
     depends_on:
       redis:
         condition: service_healthy

@@ -1,8 +1,8 @@
-# RAG-ECHO
+# NexusOps
 
-> **EchoMind 多 Agent 协同系统 × DeepRAG 四阶段检索引擎 × Milvus 统一向量底座**
+> **企业级多 Agent 协同中枢 × DeepRAG 四阶段检索引擎 × Milvus 统一向量底座**
 
-RAG-ECHO 将企业级多 Agent 编排中枢（EchoMind / NexusOps）与评估驱动的四阶段 RAG 引擎（DeepRAG）深度融合，统一以 **Milvus** 作为知识库与长期对话记忆的向量数据库，以 **Self-RAG** 接管多 Agent 检索门控，并提供完整的前后端容器编排与可复现评测体系。
+NexusOps 将企业级多 Agent 编排中枢与评估驱动的四阶段 RAG 引擎（DeepRAG）深度融合，统一以 **Milvus** 作为知识库与长期对话记忆的向量数据库，以 **Self-RAG** 接管多 Agent 检索门控，并提供完整的前后端容器编排与可复现评测体系。
 
 ---
 
@@ -54,7 +54,7 @@ flowchart TB
 ## 目录结构
 
 ```text
-RAG-ECHO/
+NexusOps/
 ├── NexusOps/                     # Python 后端（FastAPI + 多 Agent + DeepRAG + Milvus）
 │   ├── agents/                   # 多 Agent 编排器、角色契约与共享 RAG 工具
 │   ├── api/                      # FastAPI 入口、SSE 流式对话与 DeepRAG / 知识库路由
@@ -151,7 +151,7 @@ docker compose up -d --build
 ```bash
 cd NexusOps
 
-# RAG-ECHO 融合、Self-RAG 门控与 Stage 4 评测测试（26 项）
+# DeepRAG 融合、Self-RAG 门控与 Stage 4 评测测试（26 项）
 pytest tests/test_rag_echo_integration.py \
        tests/test_nexusops_collection_status.py \
        tests/test_nexusops_ragas_selection.py \

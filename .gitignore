@@ -1,33 +1,42 @@
-# Python
+# === Secrets & Environment ===
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# === Python ===
 __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
-dist/
-build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .venv/
 venv/
-.pytest_cache/
+build/
+dist/
 
-# Node / Frontend
+# === Node / Frontend ===
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-pnpm-debug.log*
+EchoMindFrontend/dist/
+EchoMindFrontend/.vite/
 
-# Environment variables & secrets
-.env
-.env.*
-!.env.example
-
-# Runtime data & logs
+# === Runtime Data, Logs & Local Caches ===
 logs/
 *.log
 *.sqlite3
-NexusOps/data/chroma/
-NexusOps/data/eval/
+EchoMind/data/chroma/
+EchoMind/data/eval/history/
+# Raw per-case JSONL dumps (>1MB each); keep RUN_SUMMARY.md & report.json
+EchoMind/data/eval/nexusops_stage4_reports/*/details.jsonl
+EchoMind/data/eval/nexusops_stage4_reports/ragas_optional_installed.txt
 
-# IDE & OS
+# === Personal Study / Course Notes (kept locally, excluded from GitHub) ===
+EchoMind/wiki/
+
+# === IDE & OS ===
 .idea/
 .vscode/
 *.swp

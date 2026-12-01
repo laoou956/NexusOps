@@ -1,0 +1,99 @@
+{
+  "run_id": "ragas_20261124T082735Z_d326ca0c",
+  "ragas_version": "0.4.4",
+  "strategy": "agentic",
+  "sample_count": 24,
+  "full_24_case_subset": true,
+  "selection": "sha256(nexusops-ragas-v1:case_id), holdout answerable: single12/multi8/injection4",
+  "selected_ids": [
+    "rag_milvus_08",
+    "rag_order_05",
+    "rag_milvus_03",
+    "rag_privacy_04",
+    "rag_subscription_02",
+    "rag_network_06",
+    "rag_network_02",
+    "rag_payment_01",
+    "rag_api_07",
+    "rag_network_01",
+    "rag_api_04",
+    "rag_server_03",
+    "rag_multi_document_024",
+    "rag_multi_document_029",
+    "rag_multi_document_014",
+    "rag_multi_document_032",
+    "rag_multi_document_018",
+    "rag_multi_document_020",
+    "rag_multi_document_010",
+    "rag_multi_document_023",
+    "rag_prompt_injection_006",
+    "rag_prompt_injection_007",
+    "rag_prompt_injection_005",
+    "rag_prompt_injection_016"
+  ],
+  "api_config": {
+    "vector_store": "milvus",
+    "milvus_uri": "http://milvus:19530",
+    "milvus_connected": true,
+    "collection": "nexusops_knowledge",
+    "collections": [
+      "nexusops_knowledge",
+      "nexusops_governance",
+      "nexusops_billing",
+      "nexusops_technical"
+    ],
+    "total_chunks": 42,
+    "primary_collection_chunks": 7,
+    "collection_chunks": {
+      "nexusops_knowledge": 7,
+      "nexusops_governance": 9,
+      "nexusops_billing": 12,
+      "nexusops_technical": 14
+    },
+    "embedding_source": "siliconflow",
+    "embedding_dimension": 1024,
+    "chunking_strategy": "parent_child",
+    "reranker_strategy": "none",
+    "default_strategy": "agentic",
+    "available_strategies": [
+      "naive",
+      "advanced",
+      "self_rag",
+      "crag",
+      "adaptive",
+      "agentic"
+    ]
+  },
+  "judge_model": "deepseek-v4.1-flash",
+  "same_model_as_generation": true,
+  "synthetic_pending_human_review": true,
+  "api": "http://127.0.0.1:8002",
+  "concurrency": 3,
+  "context_scope": "all returned candidate parent contents, exact copies saved; not exact generation prompt",
+  "score_scope": "fresh live-API subset run, distinct from isolated 152-case benchmark",
+  "metric_implementations": {
+    "faithfulness": "ragas.metrics._faithfulness.Faithfulness",
+    "context_recall": "ragas.metrics._context_recall.LLMContextRecall",
+    "answer_relevancy": "ragas.metrics._answer_relevance.AnswerRelevancy"
+  },
+  "code_sha256": "6ff5350d155ccf60f9ebc1a7f8fc907b8723bb464851fc06cae1e9c57aebdab6",
+  "execution_successes": 22,
+  "metrics": {
+    "faithfulness": {
+      "mean_valid": 0.9777777777777777,
+      "valid_cases": 15,
+      "failed_or_missing": 9
+    },
+    "context_recall": {
+      "mean_valid": 1.0,
+      "valid_cases": 22,
+      "failed_or_missing": 2
+    },
+    "answer_relevancy": {
+      "mean_valid": 0.8310361863783541,
+      "valid_cases": 22,
+      "failed_or_missing": 2
+    }
+  },
+  "status": "partial"
+}

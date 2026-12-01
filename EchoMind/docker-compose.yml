@@ -1,0 +1,128 @@
+# RAG-ECHO 纯后端编排 — Redis（工作记忆）+ Milvus（DeepRAG 知识库 + 长期记忆）
+
+name: rag-echo-backend
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: ragecho-redis
+    ports:
+      - "127.0.0.1:6379:6379"
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-echomind123}
+    volumes:
+      - redis-data:/data
+    restart: unless-stopped
+    networks:
+      - ragecho-network
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "${REDIS_PASSWORD:-echomind123}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: ragecho-etcd
+    command: >-
+      etcd
+      --data-dir /etcd
+      --advertise-client-urls http://etcd:2379
+      --listen-client-urls http://0.0.0.0:2379
+    volumes:
+      - etcd-data:/etcd
+    restart: unless-stopped
+    networks:
+      - ragecho-network
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  milvus:
+    image: milvusdb/milvus:v2.3.3
+    container_name: ragecho-milvus
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      COMMON_STORAGETYPE: local
+    volumes:
+      - milvus-data:/var/lib/milvus
+    ports:
+      - "127.0.0.1:19530:19530"
+      - "127.0.0.1:9091:9091"
+    depends_on:
+      etcd:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - ragecho-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      start_period: 30s
+      timeout: 5s
+      retries: 12
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: ragecho-prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=200h"
+      - "--web.enable-lifecycle"
+    volumes:
+      - ./config/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    restart: unless-stopped
+    networks:
+      - ragecho-network
+
+  echomind:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: production
+    container_name: ragecho-app
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - .env
+    environment:
+      - REDIS_URL=redis://:${REDIS_PASSWORD:-echomind123}@redis:6379/0
+      - MILVUS_URI=http://milvus:19530
+      - MILVUS_COLLECTION_PREFIX=${MILVUS_COLLECTION_PREFIX:-ragecho_}
+      - EVAL_BASELINE_PATH=/app/data/eval/baseline.json
+      - ECHOMIND_SKILLS_DIR=/app/skills
+    volumes:
+      - ./data/eval:/app/data/eval
+      - ./skills:/app/skills
+      - ./config/mcp_servers.json:/app/config/mcp_servers.json:ro
+      - ./logs:/app/logs
+    depends_on:
+      redis:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - ragecho-network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5).read()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+networks:
+  ragecho-network:
+    driver: bridge
+
+volumes:
+  redis-data:
+  etcd-data:
+  milvus-data:
+  prometheus-data:

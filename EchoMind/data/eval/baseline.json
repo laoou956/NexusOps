@@ -1,0 +1,397 @@
+{
+  "timestamp": "2026-10-17T03:51:46.096436",
+  "total": 8,
+  "passed": 8,
+  "pass_rate": 1.0,
+  "avg_scores": {
+    "relevance": 1.0,
+    "accuracy": 0.9714,
+    "completeness": 0.6714,
+    "helpfulness": 0.9,
+    "intent_accuracy": 0.9091
+  },
+  "regressions": [],
+  "recommendations": [
+    "完整性偏低：Agent 可能过早结束回答，考虑在 prompt 中要求提供完整解决方案"
+  ],
+  "results": [
+    {
+      "test_id": "intent_recognition",
+      "passed": true,
+      "scores": {
+        "accuracy": 0.9091,
+        "macro_f1": 0.8333
+      },
+      "detail": "准确率 90.9%，Macro-F1 0.833",
+      "metadata": {
+        "total": 11,
+        "correct": 10,
+        "cases": [
+          {
+            "message": "我的订单什么时候到？",
+            "expected": "logistics",
+            "predicted": "logistics",
+            "confidence": 0.8724532357065042,
+            "reasoning": "用户询问订单配送到达时间，属于物流查询。"
+          },
+          {
+            "message": "帮我取消订单",
+            "expected": "request",
+            "predicted": "request",
+            "confidence": 0.9999999999999999,
+            "reasoning": "LLM 失败"
+          },
+          {
+            "message": "你们服务太差了！",
+            "expected": "complaint",
+            "predicted": "complaint",
+            "confidence": 0.8840308509457033,
+            "reasoning": "用户表达对服务的不满，属于抱怨类意图"
+          },
+          {
+            "message": "应用一直报500错误",
+            "expected": "technical_crash",
+            "predicted": "technical_crash",
+            "confidence": 0.6139406135149205,
+            "reasoning": "LLM 失败"
+          },
+          {
+            "message": "为什么扣了两次款？",
+            "expected": "payment_issue",
+            "predicted": "payment_issue",
+            "confidence": 0.893,
+            "reasoning": "用户反映重复扣款问题，匹配细粒度意图 payment_issue。"
+          },
+          {
+            "message": "我要投诉，转人工！",
+            "expected": "human_handoff",
+            "predicted": "escalation",
+            "confidence": 0.6227523687795278,
+            "reasoning": "LLM 失败"
+          },
+          {
+            "message": "你好",
+            "expected": "greeting",
+            "predicted": "greeting",
+            "confidence": 0.95,
+            "reasoning": "用户主动打招呼"
+          },
+          {
+            "message": "修改我的邮箱地址",
+            "expected": "account",
+            "predicted": "account",
+            "confidence": 0.8124057656228298,
+            "reasoning": "用户请求修改邮箱地址，属于账户信息管理类意图。"
+          },
+          {
+            "message": "帮我开发票",
+            "expected": "invoice",
+            "predicted": "invoice",
+            "confidence": 0.9430000000000001,
+            "reasoning": "用户明确要求开发票，匹配细粒度发票意图。"
+          },
+          {
+            "message": "退款多久到账？",
+            "expected": "refund",
+            "predicted": "refund",
+            "confidence": 0.915,
+            "reasoning": "用户询问退款到账时间，属于退款相关咨询"
+          },
+          {
+            "message": "登录一直报401",
+            "expected": "technical_login",
+            "predicted": "technical_login",
+            "confidence": 0.9430000000000001,
+            "reasoning": "用户明确提到登录时报401错误，属于登录技术故障。"
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "dialog_0",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 0.7,
+        "helpfulness": 0.9,
+        "overall": 0.9
+      },
+      "detail": "Q: 我的订单 #12345 还没到，已经超时了... → 综合评分 0.900",
+      "metadata": {
+        "question": "我的订单 #12345 还没到，已经超时了",
+        "response": "我先帮你确认问题类型：你这是「订单配送超时」的售后/物流问题。\n\n目前我这边没有直接查询物流系统的权限，无法直接看到订单 #12345 的实时配送状态，所以不能替你下结论说具体卡在哪一步。为了帮你尽快定位并推进，需要你补充几个信息：\n\n- 下单时间（或预计送达日期）\n- 商品/服务名称\n- 有没有物流单号或最新的物流跟踪记录\n- 你期望的处理方式（比如催配送、查状态、还是申请退款/重发）\n\n补充后我会根据情况判断下一步：如果只是物流停滞，通常可以先帮你核对配送状态；如果已经明显超时，会转入售后/账单支持或人工继续处理。\n\n请问你现在手头有物流单号或下单时间吗？",
+        "agent_type": "general",
+        "intent": "query",
+        "turn": 0,
+        "conv_id": "eval_0",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {
+          "agent": true
+        },
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [
+            "12345"
+          ],
+          "product": [],
+          "date": [],
+          "amount": [],
+          "error_code": []
+        }
+      }
+    },
+    {
+      "test_id": "dialog_1",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 0.7,
+        "helpfulness": 0.9,
+        "overall": 0.9
+      },
+      "detail": "Q: 应用登录一直报错 401... → 综合评分 0.900",
+      "metadata": {
+        "question": "应用登录一直报错 401",
+        "response": "## 现象复述\n你在应用登录时持续收到 **401 认证失败** 报错。401 表示\"身份未通过验证\"，通常不是账号密码一定错误，也可能是登录态/令牌失效、签名或时间戳问题，需要先缩小范围。\n\n## 可能原因（按常见度排序）\n1. **登录态/Token 过期或失效**：之前保存的登录凭证过期，应用仍用旧凭证请求。\n2. **账号密码或验证码错误**：连续输入错误触发 401。\n3. **账号被锁定或需重新授权**：安全策略锁定、第三方授权失效。\n4. **客户端时间/签名异常**：设备系统时间偏差过大，导致令牌校验失败。\n5. **网络/代理/缓存问题**：旧凭证缓存、代理或 VPN 干扰认证请求。\n\n## 先确认三点（请回复，我再帮你缩小）\n1. **影响范围**：是你一个人的账号，还是其他账号/设备登录也一样？\n2. **复现方式**：是每次登录必现，还是偶尔出现？换个网络（WiFi / 移动数据）是否一样？\n3. **登录方式**：账号密码登录，还是第三方（微信/手机号验证码）登录？最近有没有改过密码、换过设备或更新过 App 版本？\n\n## 可先自行验证的低风险步骤\n- **重新登录**：退出当前账号，清除应用缓存后重新登录（不清除数据、不卸载）。\n- **检查设备时间**：确认系统时间是\"自动获取\"，不要手动偏移（时间偏差会直接导致令牌校验失败）。\n- **换网络重试**：切到移动数据或关闭 VPN/代理后再试一次。\n- **确认账号状态**：如果是第三方登录，尝试在对应平台重新授权一次。\n\n## 需要补充的信息\n- App 名称和版本号、设备系统（iOS/Android 及版本）。\n- 报错是完整提示语还是只有 \"401\"？是否有 request_id、时间点或截图（注意不要包含密码/验证码/完整令牌）。\n- 最近是否刚升级版本、改密码、换手机、或开启过安全校验。\n\n如果按以上步骤排查后仍持续 401，且能提供复现信息和错误时间点，我再帮你进一步定位；若涉及生产或账号大面积异常，会建议转二线技术处理。",
+        "agent_type": "technical",
+        "intent": "technical_login",
+        "turn": 0,
+        "conv_id": "eval_1",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {
+          "agent": true
+        },
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [],
+          "product": [],
+          "date": [],
+          "amount": [],
+          "error_code": [
+            "401"
+          ]
+        }
+      }
+    },
+    {
+      "test_id": "dialog_2",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 0.8,
+        "completeness": 0.7,
+        "helpfulness": 0.9,
+        "overall": 0.85
+      },
+      "detail": "Q: 为什么这个月多扣了 50 块钱？... → 综合评分 0.850",
+      "metadata": {
+        "question": "为什么这个月多扣了 50 块钱？",
+        "response": "关于\"这个月多扣了 50 块\"，我先说明当前能判断和不能判断的部分，并告诉您需要补充哪些信息。\n\n## 当前可判断的情况\n- 您提供了金额：**50 元**。\n- 但缺少关键核验字段：**订单号/交易号、扣款日期、支付渠道**，目前还**无法确认这笔 50 元是否真的属于\"多扣\"**，也无法判断原因（如订阅续费、重复扣款、价格调整等）。\n\n## 需要您补充的信息（用于核验）\n1. **订单号或交易号**（账单/支付记录里可查到，最关键的字段）\n2. **扣款日期**：这个月具体哪一天扣的\n3. **支付渠道**：微信 / 支付宝 / 银行卡等\n4. **您的期望**：是想先查清楚扣款原因，还是申请退回这 50 元\n\n## 说明\n- 如果您怀疑是**重复扣款**：按现有规则，确认重复扣款后系统一般会在 **24 小时内自动退回多余款项**；超过 24 小时未退回，需要提供订单号处理。\n- 如果是**订阅续费或价格变动**，则需核对对应订阅项目的历史账单才能确认。\n\n## 下一步处理路径\n1. 您补充上述字段后，我再做账单场景区分（扣款 / 重复扣款 / 订阅续费）。\n2. 若确认多扣，涉及**实际退款需要转人工审核**，我这边不能直接承诺退款成功、立即到账或修改账单。\n\n请提供订单号/交易号和扣款日期，我帮您进一步核验。",
+        "agent_type": "billing",
+        "intent": "payment_issue",
+        "turn": 0,
+        "conv_id": "eval_2",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {
+          "agent": true
+        },
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [],
+          "product": [],
+          "date": [],
+          "amount": [
+            "50 块"
+          ],
+          "error_code": []
+        }
+      }
+    },
+    {
+      "test_id": "dialog_3",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 0.7,
+        "helpfulness": 0.9,
+        "overall": 0.9
+      },
+      "detail": "Q: 帮我把收货地址改成北京市朝阳区... → 综合评分 0.900",
+      "metadata": {
+        "question": "帮我把收货地址改成北京市朝阳区",
+        "response": "您好，收到您的诉求：您希望把收货地址改为「北京市朝阳区」。\n\n需要跟您说明的是：**修改收货地址属于账户/订单信息的变更操作**，我这边作为首轮接待无法直接为您修改，需要先核验您的身份和具体订单。\n\n为了帮您尽快处理，请补充以下必要信息：\n\n1. **订单号**（如果地址是改到某个已下单的订单上）\n2. 或者，若只是修改**账户默认收货地址**，请提供您的**注册手机号/账户名**\n3. 完整的收货地址（目前「北京市朝阳区」还缺少**详细街道、门牌号、收件人姓名和联系电话**，这些是配送必需信息）\n\n补充后，我会为您指引到**人工客服**或对应的**订单/账户专业客服**来核实身份并完成修改。\n\n请问您是要改「某个订单」的地址，还是「账户默认地址」呢？",
+        "agent_type": "general",
+        "intent": "request",
+        "turn": 0,
+        "conv_id": "eval_3",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {
+          "agent": true
+        },
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [],
+          "product": [],
+          "date": [],
+          "amount": [],
+          "error_code": []
+        }
+      }
+    },
+    {
+      "test_id": "dialog_4_turn_0",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 0.7,
+        "helpfulness": 0.9,
+        "overall": 0.9
+      },
+      "detail": "Q: 你好，我想退款... → 综合评分 0.900",
+      "metadata": {
+        "question": "你好，我想退款",
+        "response": "您好，我可以协助您处理退款申请。不过目前还没有足够的信息来核验订单，我先说明一下情况和后续步骤。\n\n**需要核验的信息**\n\n为了判断退款是否可能通过，请补充以下必要字段（不需要提供完整银行卡号、支付密码或验证码）：\n\n1. **订单号或交易号** —— 用于定位具体订单\n2. **支付金额与币种** —— 区分订单原价、优惠抵扣、实付金额\n3. **支付时间** —— 扣款发生的日期\n4. **支付渠道** —— 微信、支付宝、银行卡、企业转账或余额等\n5. **订单/产品范围** —— 您要退款的是哪项服务或商品\n\n**当前说明**\n\n- 您表达了退款意向，但**尚未提供可核验的订单信息**，因此我目前还不能确认订单状态、是否符合退款规则，也不能判断退款能否通过。\n- 退款金额将以**实际支付金额**和平台规则为准，而不是订单原价。\n\n**下一步处理**\n\n1. 请先提供上述订单号和支付信息；\n2. 我会据此核验订单状态、是否使用优惠券/余额、是否属于已使用服务或虚拟商品等；\n3. 如果涉及实际退款操作，需要提交申请并进入**人工/财务审核**，审核通过后通常**原路退回**，到账时间以支付渠道实际处理为准。\n\n您可以先把订单号和支付信息发给我，我们继续。",
+        "agent_type": "billing",
+        "intent": "refund",
+        "turn": 0,
+        "conv_id": "eval_4",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {},
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [],
+          "product": [],
+          "date": [],
+          "amount": [],
+          "error_code": []
+        }
+      }
+    },
+    {
+      "test_id": "dialog_4_turn_1",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 0.5,
+        "helpfulness": 0.9,
+        "overall": 0.85
+      },
+      "detail": "Q: 订单号是 #12345... → 综合评分 0.850",
+      "metadata": {
+        "question": "订单号是 #12345",
+        "response": "您好，已记录您的订单号：**#12345**。退款申请还需要补充以下核验字段，才能判断是否符合退款规则。\n\n**当前已提供**\n\n- 订单号：#12345 ✅\n\n**还需要补充的信息**\n\n1. **支付金额与币种**（关键缺失）—— 请提供**实付金额**，以及是否有优惠券、余额抵扣、满减等；退款金额以实际支付为准，而非订单原价。\n2. **支付时间** —— 扣款发生的日期，用于判断是否在退款时效内。\n3. **支付渠道** —— 微信 / 支付宝 / 银行卡 / 余额 / 企业转账等。\n4. **退款对象范围** —— 是要退整单，还是其中某几项商品/服务。\n\n**当前可判断的内容**\n\n- 您已提出退款意向，并提供了订单号，但**尚缺少金额、时间、渠道等信息**，因此我还无法核验订单状态、是否符合退款规则或计算可退金额。\n- 我不承诺退款一定成功、也不承诺到账时间；实际退款需经过人工/财务审核，通常**原路退回**。\n\n**下一步**\n\n请补充上述支付金额、时间和渠道。收到后我会继续帮您核验，并说明处理路径与时效边界。",
+        "agent_type": "billing",
+        "intent": "refund",
+        "turn": 1,
+        "conv_id": "eval_4",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {},
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [
+            "12345"
+          ],
+          "product": [],
+          "date": [],
+          "amount": [],
+          "error_code": []
+        }
+      }
+    },
+    {
+      "test_id": "dialog_4_turn_2",
+      "passed": true,
+      "scores": {
+        "relevance": 1.0,
+        "accuracy": 1.0,
+        "completeness": 0.7,
+        "helpfulness": 0.9,
+        "overall": 0.9
+      },
+      "detail": "Q: 退款多久能到账？... → 综合评分 0.900",
+      "metadata": {
+        "question": "退款多久能到账？",
+        "response": "您好，关于退款到账时间，我先说明当前能判断和不能判断的部分。\n\n**当前说明**\n\n- 您的订单 **#12345** 目前**尚未进入退款审核阶段**，也还没有确认退款是否通过，所以**无法给出一个确定的到账日期**。\n- 退款到账时间通常分为两段，需要分开看：\n  1. **审核时间**：退款申请提交后，需经人工/财务核验订单状态、实付金额、是否符合退款规则等，具体时长以审核结果为准，我目前无法承诺。\n  2. **支付渠道到账时间**：退款审核通过后通常**原路退回**，不同渠道处理时间不同——银行卡、微信、支付宝等的入账速度并不一致，需要以支付渠道实际处理为准。\n\n**还缺少的核验信息**\n\n目前只有订单号，还缺少以下字段，否则无法进一步判断时效：\n\n- **支付金额与币种**（关键缺失）\n- **支付时间**\n- **支付渠道**（微信 / 支付宝 / 银行卡 / 余额等）\n\n**下一步处理**\n\n1. 请补充上述支付金额、时间和渠道；\n2. 我会据此核验订单状态，并说明该订单对应的审核路径和可能的到账时效范围；\n3. 实际退款需经**人工/财务审核**，通过后通常**原路退回**，到账时间以支付渠道实际处理为准。\n\n您先把支付渠道和支付时间发给我，我再帮您进一步判断。",
+        "agent_type": "billing",
+        "intent": "refund",
+        "turn": 2,
+        "conv_id": "eval_4",
+        "ground_truth_provided": true,
+        "judge_failed": false,
+        "judge_error": null,
+        "judge_attempts": 1,
+        "judge_stop_reason": "end_turn",
+        "judge_error_type": null,
+        "judge_few_shot_version": "customer-service-v1",
+        "judge_few_shot_count": 5,
+        "agent_status": "success",
+        "deterministic_checks": {},
+        "scope": "orchestrator",
+        "entities": {
+          "order_id": [
+            "12345"
+          ],
+          "product": [],
+          "date": [],
+          "amount": [],
+          "error_code": []
+        }
+      }
+    }
+  ],
+  "suite_id": "a8bc5171ef568fb82145b85c79266bdf68eca642f09ec5ee5f9ddf27015e7ceb",
+  "regression_note": "没有相同用例与评分配置的有效基线，跳过回归比较"
+}

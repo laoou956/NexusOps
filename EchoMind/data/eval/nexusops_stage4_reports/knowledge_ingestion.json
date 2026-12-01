@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-11-24T07:14:33.503092+00:00",
+  "status": "ingested",
+  "strategy": "agentic",
+  "document_count": 17,
+  "collections": [
+    {
+      "domain": "billing",
+      "collection": "nexusops_billing",
+      "documents": 5,
+      "written_chunks": 12,
+      "stored_chunks": 12
+    },
+    {
+      "domain": "governance",
+      "collection": "nexusops_governance",
+      "documents": 4,
+      "written_chunks": 9,
+      "stored_chunks": 9
+    },
+    {
+      "domain": "operations",
+      "collection": "nexusops_knowledge",
+      "documents": 3,
+      "written_chunks": 7,
+      "stored_chunks": 7
+    },
+    {
+      "domain": "technical",
+      "collection": "nexusops_technical",
+      "documents": 5,
+      "written_chunks": 14,
+      "stored_chunks": 14
+    }
+  ],
+  "embedding_source": "siliconflow/BAAI/bge-m3",
+  "embedding_dimension": 1024,
+  "question_answer_labels_ingested": false
+}

@@ -1,0 +1,50 @@
+{
+  "run_id": "ragas_20261124T082520Z_309ec45a",
+  "ragas_version": "0.4.4",
+  "strategy": "agentic",
+  "sample_count": 1,
+  "full_24_case_subset": false,
+  "selection": "sha256(nexusops-ragas-v1:case_id), holdout answerable: single12/multi8/injection4",
+  "selected_ids": [
+    "rag_milvus_08"
+  ],
+  "api_config": {
+    "vector_store": "milvus",
+    "milvus_uri": "http://milvus:19530",
+    "milvus_connected": true,
+    "collection": "nexusops_knowledge",
+    "collections": [
+      "nexusops_knowledge",
+      "nexusops_governance",
+      "nexusops_billing",
+      "nexusops_technical"
+    ],
+    "total_chunks": 7,
+    "embedding_source": "siliconflow/BAAI/bge-m3",
+    "embedding_dimension": 1024,
+    "chunking_strategy": "parent_child",
+    "reranker_strategy": "none",
+    "default_strategy": "agentic",
+    "available_strategies": [
+      "naive",
+      "advanced",
+      "self_rag",
+      "crag",
+      "adaptive",
+      "agentic"
+    ]
+  },
+  "judge_model": "deepseek-v4.1-flash",
+  "same_model_as_generation": true,
+  "synthetic_pending_human_review": true,
+  "api": "http://127.0.0.1:8002",
+  "concurrency": 3,
+  "context_scope": "all returned candidate parent contents, exact copies saved; not exact generation prompt",
+  "score_scope": "fresh live-API subset run, distinct from isolated 152-case benchmark",
+  "metric_implementations": {
+    "faithfulness": "ragas.metrics._faithfulness.Faithfulness",
+    "context_recall": "ragas.metrics._context_recall.LLMContextRecall",
+    "answer_relevancy": "ragas.metrics._answer_relevance.AnswerRelevancy"
+  },
+  "code_sha256": "6ff5350d155ccf60f9ebc1a7f8fc907b8723bb464851fc06cae1e9c57aebdab6"
+}

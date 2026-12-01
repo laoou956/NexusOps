@@ -1,0 +1,709 @@
+{
+  "job_id": "288a8123ebbc41dba7df8459a898a836",
+  "status": "completed",
+  "completed": 1,
+  "total": 1,
+  "created_at": 1795507644.6014137,
+  "result": {
+    "pass_rate": 1.0,
+    "scope": "orchestrator",
+    "status": "complete",
+    "suite_id": "0a1091acda01688bde642624c0f4e3f91067194e0d128caf04b57bc6e9e37307",
+    "regression_note": "没有相同用例与评分配置的有效基线，跳过回归比较",
+    "valid_total": 1,
+    "evaluation_errors": 0,
+    "total": 1,
+    "passed": 1,
+    "avg_scores": {
+      "intent_accuracy": 0.9579
+    },
+    "regressions": [],
+    "recommendations": [
+      "所有指标均达标，继续保持"
+    ],
+    "results": [
+      {
+        "test_id": "intent_recognition",
+        "passed": true,
+        "scores": {
+          "accuracy": 0.9579,
+          "macro_f1": 0.9582
+        },
+        "detail": "准确率 95.8%，Macro-F1 0.958",
+        "metadata": {
+          "total": 95,
+          "correct": 91,
+          "cases": [
+            {
+              "message": "我想了解你们的服务内容",
+              "expected": "query",
+              "predicted": "query",
+              "confidence": 0.63,
+              "reasoning": "用户是在咨询服务内容，属于一般信息查询意图。"
+            },
+            {
+              "message": "有哪些基础服务可以咨询？",
+              "expected": "query",
+              "predicted": "escalation",
+              "confidence": 0.6163195903062032,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "请介绍一下平台",
+              "expected": "query",
+              "predicted": "query",
+              "confidence": 0.602,
+              "reasoning": "用户请求介绍平台，属于一般信息咨询。"
+            },
+            {
+              "message": "帮助中心提供什么信息？",
+              "expected": "query",
+              "predicted": "escalation",
+              "confidence": 0.6148922544906371,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "想了解一下如何使用这个平台",
+              "expected": "query",
+              "predicted": "query",
+              "confidence": 0.63,
+              "reasoning": "用户想了解平台使用方法，属于信息咨询类查询。"
+            },
+            {
+              "message": "你们服务态度让我很不满意",
+              "expected": "complaint",
+              "predicted": "complaint",
+              "confidence": 0.8360903340459849,
+              "reasoning": "用户明确表达对服务态度不满意，属于投诉类意图。"
+            },
+            {
+              "message": "我等了很久都没人回复，体验很差",
+              "expected": "complaint",
+              "predicted": "complaint",
+              "confidence": 0.873589153337571,
+              "reasoning": "用户明确表达等待过久且无人回复，体验很差，属于抱怨投诉。"
+            },
+            {
+              "message": "这种服务质量让我失望",
+              "expected": "complaint",
+              "predicted": "complaint",
+              "confidence": 0.8344165555606937,
+              "reasoning": "用户表达对服务质量失望，属于不满投诉。"
+            },
+            {
+              "message": "反馈多次仍没人管，我要投诉",
+              "expected": "complaint",
+              "predicted": "escalation",
+              "confidence": 0.729,
+              "reasoning": "用户表示多次反馈无人处理并明确要投诉，属于投诉升级意图。"
+            },
+            {
+              "message": "客服总是推来推去，太差了",
+              "expected": "complaint",
+              "predicted": "complaint",
+              "confidence": 0.8526575434984349,
+              "reasoning": "用户在抱怨客服互相推诿且服务差，属于服务投诉。"
+            },
+            {
+              "message": "帮我取消这个操作",
+              "expected": "request",
+              "predicted": "request",
+              "confidence": 0.8927440169810481,
+              "reasoning": "用户明确请求取消某个操作，属于请求执行操作类意图。"
+            },
+            {
+              "message": "我需要修改收货地址",
+              "expected": "request",
+              "predicted": "request",
+              "confidence": 0.9071139264070595,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "帮我变更这条申请",
+              "expected": "request",
+              "predicted": "request",
+              "confidence": 0.8797442317114322,
+              "reasoning": "用户明确提出变更申请的请求，属于一般性操作请求。"
+            },
+            {
+              "message": "请撤销之前提交的请求",
+              "expected": "request",
+              "predicted": "request",
+              "confidence": 0.8006936798252049,
+              "reasoning": "用户明确要求撤销之前提交的请求，属于请求类操作。"
+            },
+            {
+              "message": "想改一下登记内容",
+              "expected": "request",
+              "predicted": "request",
+              "confidence": 0.7118720566798374,
+              "reasoning": "用户表达希望修改登记内容的请求，未涉及具体订单、账户安全或技术故障。"
+            },
+            {
+              "message": "你好呀",
+              "expected": "greeting",
+              "predicted": "greeting",
+              "confidence": 0.9359088369100802,
+              "reasoning": "用户以“你好呀”打招呼，表达问候意图。"
+            },
+            {
+              "message": "您好，客服在吗",
+              "expected": "greeting",
+              "predicted": "greeting",
+              "confidence": 0.7816193556654742,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "早上好",
+              "expected": "greeting",
+              "predicted": "greeting",
+              "confidence": 0.8929940258782695,
+              "reasoning": "用户发送“早上好”属于问候语。"
+            },
+            {
+              "message": "晚上好，有人吗",
+              "expected": "greeting",
+              "predicted": "greeting",
+              "confidence": 0.827509504143891,
+              "reasoning": "用户以晚上好打招呼并询问是否有人在线，属于问候意图。"
+            },
+            {
+              "message": "嗨，打个招呼",
+              "expected": "greeting",
+              "predicted": "greeting",
+              "confidence": 0.9026792872922015,
+              "reasoning": "用户仅用“嗨，打个招呼”进行问候，未涉及具体业务问题。"
+            },
+            {
+              "message": "请升级给上级处理",
+              "expected": "escalation",
+              "predicted": "escalation",
+              "confidence": 0.8454334039771816,
+              "reasoning": "用户明确要求将问题升级给上级处理，属于升级诉求。"
+            },
+            {
+              "message": "这个问题需要升级处理",
+              "expected": "escalation",
+              "predicted": "escalation",
+              "confidence": 0.8464731622950931,
+              "reasoning": "用户明确表示问题需要升级处理，符合升级诉求意图。"
+            },
+            {
+              "message": "我要求升级处理流程",
+              "expected": "escalation",
+              "predicted": "escalation",
+              "confidence": 0.8410573115521708,
+              "reasoning": "用户明确要求升级处理流程，属于升级诉求。"
+            },
+            {
+              "message": "请找负责人升级跟进",
+              "expected": "escalation",
+              "predicted": "escalation",
+              "confidence": 0.8368172121019877,
+              "reasoning": "用户明确要求找负责人升级跟进，属于升级处理诉求。"
+            },
+            {
+              "message": "申请升级这次服务问题",
+              "expected": "escalation",
+              "predicted": "escalation",
+              "confidence": 0.833750000837639,
+              "reasoning": "用户明确要求升级本次服务问题，属于投诉或问题升级意图。"
+            },
+            {
+              "message": "SDK接入配置不生效",
+              "expected": "technical",
+              "predicted": "technical",
+              "confidence": 0.7506294345846337,
+              "reasoning": "用户反馈SDK接入后配置不生效，属于技术配置/集成问题。"
+            },
+            {
+              "message": "Docker容器启动有技术问题",
+              "expected": "technical",
+              "predicted": "technical",
+              "confidence": 0.782720278002204,
+              "reasoning": "用户明确描述Docker容器启动存在技术问题，属于技术支持类意图且无更细粒度选项匹配。"
+            },
+            {
+              "message": "数据库连接怎么配置",
+              "expected": "technical",
+              "predicted": "technical",
+              "confidence": 0.63,
+              "reasoning": "用户咨询数据库连接的配置方法，属于技术配置类问题。"
+            },
+            {
+              "message": "API回调签名怎么调试",
+              "expected": "technical",
+              "predicted": "technical",
+              "confidence": 0.602,
+              "reasoning": "用户在咨询API回调签名的调试方法，属于技术类问题。"
+            },
+            {
+              "message": "接口调用参数格式需要技术支持",
+              "expected": "technical",
+              "predicted": "technical",
+              "confidence": 0.644,
+              "reasoning": "用户咨询接口调用参数格式并需要技术支持，属于技术问题。"
+            },
+            {
+              "message": "账单的费用项目看不懂",
+              "expected": "billing",
+              "predicted": "billing",
+              "confidence": 0.7756596661436359,
+              "reasoning": "用户对账单费用项目存在疑问，需要账单费用解释。"
+            },
+            {
+              "message": "咨询一下本月费用组成",
+              "expected": "billing",
+              "predicted": "billing",
+              "confidence": 0.8045356954673116,
+              "reasoning": "用户咨询本月费用组成，属于账单与费用明细相关意图。"
+            },
+            {
+              "message": "企业合同账务需要核对",
+              "expected": "billing",
+              "predicted": "billing",
+              "confidence": 0.7105514524684327,
+              "reasoning": "用户提出企业合同账务需要核对，属于账务/账单相关需求。"
+            },
+            {
+              "message": "想确认账单计费周期",
+              "expected": "billing",
+              "predicted": "billing",
+              "confidence": 0.7788173470060602,
+              "reasoning": "用户想确认账单计费周期，属于账单与计费相关咨询。"
+            },
+            {
+              "message": "这份费用清单怎么解释",
+              "expected": "billing",
+              "predicted": "billing",
+              "confidence": 0.761054520469844,
+              "reasoning": "用户在询问费用清单的解释，属于账单费用相关意图。"
+            },
+            {
+              "message": "修改账户邮箱",
+              "expected": "account",
+              "predicted": "account",
+              "confidence": 0.9532259621814163,
+              "reasoning": "用户请求修改账户邮箱，属于账户信息管理类意图。"
+            },
+            {
+              "message": "账户资料里的姓名怎么改",
+              "expected": "account",
+              "predicted": "account",
+              "confidence": 0.8251051166618754,
+              "reasoning": "用户询问如何修改账户资料中的姓名，属于账户资料修改类意图。"
+            },
+            {
+              "message": "想更新个人资料",
+              "expected": "account",
+              "predicted": "account",
+              "confidence": 0.8552162823068492,
+              "reasoning": "用户希望更新个人资料，属于账户信息管理类意图。"
+            },
+            {
+              "message": "如何变更绑定手机号",
+              "expected": "account",
+              "predicted": "account",
+              "confidence": 0.6649999999999999,
+              "reasoning": "用户询问如何变更绑定手机号，属于账户信息管理"
+            },
+            {
+              "message": "在哪里编辑账户信息",
+              "expected": "account",
+              "predicted": "account",
+              "confidence": 0.8724017245169773,
+              "reasoning": "用户询问编辑账户信息的位置，属于账户管理相关意图。"
+            },
+            {
+              "message": "这次服务很好，感谢帮助",
+              "expected": "feedback",
+              "predicted": "feedback",
+              "confidence": 0.8606205753601096,
+              "reasoning": "用户表达对服务满意并感谢帮助，属于正向反馈。"
+            },
+            {
+              "message": "回答很清楚，给你们点赞",
+              "expected": "feedback",
+              "predicted": "feedback",
+              "confidence": 0.6859999999999999,
+              "reasoning": "用户明确表达对回答的认可与点赞，属于正面反馈。"
+            },
+            {
+              "message": "问题解决了，谢谢",
+              "expected": "feedback",
+              "predicted": "feedback",
+              "confidence": 0.6649999999999999,
+              "reasoning": "用户表示问题已解决并致谢，属于正面反馈。"
+            },
+            {
+              "message": "我对这次处理很满意",
+              "expected": "feedback",
+              "predicted": "feedback",
+              "confidence": 0.8581239421709532,
+              "reasoning": "用户表达对处理结果满意，属于正面反馈。"
+            },
+            {
+              "message": "很有帮助，感谢客服",
+              "expected": "feedback",
+              "predicted": "feedback",
+              "confidence": 0.8451960621328405,
+              "reasoning": "用户表达对客服帮助的感谢，属于正面反馈。"
+            },
+            {
+              "message": "订单NX10001现在什么状态",
+              "expected": "order_status",
+              "predicted": "order_status",
+              "confidence": 0.8957424657362283,
+              "reasoning": "用户明确询问订单NX10001当前状态，属于订单状态查询。"
+            },
+            {
+              "message": "想查询这笔订单是否已支付",
+              "expected": "order_status",
+              "predicted": "order_status",
+              "confidence": 0.8066765710406846,
+              "reasoning": "用户想查询订单的支付状态，属于订单状态查询。"
+            },
+            {
+              "message": "订单有没有完成处理",
+              "expected": "order_status",
+              "predicted": "order_status",
+              "confidence": 0.8474674082242399,
+              "reasoning": "用户询问订单是否已完成处理，属于订单状态查询。"
+            },
+            {
+              "message": "请查我的订单处理状态",
+              "expected": "order_status",
+              "predicted": "order_status",
+              "confidence": 0.8677788519394493,
+              "reasoning": "用户明确要求查询订单的处理状态，匹配细粒度订单状态意图。"
+            },
+            {
+              "message": "刚下的订单状态到哪一步了",
+              "expected": "order_status",
+              "predicted": "order_status",
+              "confidence": 0.9224711718886013,
+              "reasoning": "用户在询问刚下单订单当前处于哪个状态或进度，属于订单状态查询。"
+            },
+            {
+              "message": "快递什么时候送到",
+              "expected": "logistics",
+              "predicted": "logistics",
+              "confidence": 0.9321060630257813,
+              "reasoning": "用户询问快递送达时间，属于物流配送进度问题。"
+            },
+            {
+              "message": "包裹运输到哪里了",
+              "expected": "logistics",
+              "predicted": "logistics",
+              "confidence": 0.8435586943336217,
+              "reasoning": "用户询问包裹的运输进度和当前位置，属于物流查询意图。"
+            },
+            {
+              "message": "物流一直没有更新",
+              "expected": "logistics",
+              "predicted": "logistics",
+              "confidence": 0.9110809326990899,
+              "reasoning": "用户反馈物流信息未更新，属于物流查询与跟踪问题。"
+            },
+            {
+              "message": "这单配送怎么这么慢",
+              "expected": "logistics",
+              "predicted": "logistics",
+              "confidence": 0.831196108447142,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "想查包裹签收进度",
+              "expected": "logistics",
+              "predicted": "logistics",
+              "confidence": 0.8431724147920499,
+              "reasoning": "用户明确想查询包裹签收进度，属于物流查询意图。"
+            },
+            {
+              "message": "我想申请退款",
+              "expected": "refund",
+              "predicted": "refund",
+              "confidence": 0.9425245708967918,
+              "reasoning": "用户明确表达申请退款的诉求，因此优先匹配细粒度退款意图。"
+            },
+            {
+              "message": "退款多久能到账",
+              "expected": "refund",
+              "predicted": "refund",
+              "confidence": 0.9130320582565608,
+              "reasoning": "用户询问退款到账时间，属于退款相关业务意图。"
+            },
+            {
+              "message": "这笔订单能退钱吗",
+              "expected": "refund",
+              "predicted": "refund",
+              "confidence": 0.8528732888246533,
+              "reasoning": "用户询问订单能否退钱，属于退款相关意图。"
+            },
+            {
+              "message": "退货退款申请怎么提交",
+              "expected": "refund",
+              "predicted": "refund",
+              "confidence": 0.9428840754255261,
+              "reasoning": "用户询问退货退款申请的具体提交方式，属于退款业务意图。"
+            },
+            {
+              "message": "需要退掉已经付款的商品",
+              "expected": "refund",
+              "predicted": "refund",
+              "confidence": 0.8665492812652114,
+              "reasoning": "用户明确表示要退掉已付款商品，属于退款申请。"
+            },
+            {
+              "message": "帮我开企业发票",
+              "expected": "invoice",
+              "predicted": "invoice",
+              "confidence": 0.9059765261219401,
+              "reasoning": "用户明确请求开具企业发票，匹配发票细粒度意图。"
+            },
+            {
+              "message": "发票抬头写错了",
+              "expected": "invoice",
+              "predicted": "invoice",
+              "confidence": 0.9169636292411931,
+              "reasoning": "用户反馈发票抬头错误，属于发票相关业务问题。"
+            },
+            {
+              "message": "增值税专用发票怎么申请",
+              "expected": "invoice",
+              "predicted": "invoice",
+              "confidence": 0.8795973810020561,
+              "reasoning": "用户询问增值税专用发票的申请方式，属于发票相关业务意图。"
+            },
+            {
+              "message": "电子发票还没收到",
+              "expected": "invoice",
+              "predicted": "invoice",
+              "confidence": 0.8819512297547959,
+              "reasoning": "用户反馈电子发票未收到，属于发票相关业务意图。"
+            },
+            {
+              "message": "跨月发票要重开",
+              "expected": "invoice",
+              "predicted": "invoice",
+              "confidence": 0.8859127974487302,
+              "reasoning": "用户明确提到跨月发票重开，属于发票相关业务意图。"
+            },
+            {
+              "message": "同一个订单被扣了两次款",
+              "expected": "payment_issue",
+              "predicted": "payment_issue",
+              "confidence": 0.8688549199874718,
+              "reasoning": "用户反馈同一订单被重复扣款，属于支付扣款异常问题。"
+            },
+            {
+              "message": "支付失败但银行卡扣钱了",
+              "expected": "payment_issue",
+              "predicted": "payment_issue",
+              "confidence": 0.9076467572782245,
+              "reasoning": "用户反映支付失败但银行卡已扣款，属于支付异常扣款问题。"
+            },
+            {
+              "message": "这个月出现异常扣款",
+              "expected": "payment_issue",
+              "predicted": "payment_issue",
+              "confidence": 0.8859069037920718,
+              "reasoning": "用户反馈本月出现异常扣款，属于支付扣费异常问题。"
+            },
+            {
+              "message": "扣费金额比实付多了",
+              "expected": "payment_issue",
+              "predicted": "payment_issue",
+              "confidence": 0.892310657499013,
+              "reasoning": "用户反馈扣费金额与实付金额不一致，属于支付扣款异常问题。"
+            },
+            {
+              "message": "两笔重复支付怎么核实",
+              "expected": "payment_issue",
+              "predicted": "payment_issue",
+              "confidence": 0.8432774627028088,
+              "reasoning": "用户询问两笔重复支付如何核实，属于重复扣款/支付异常问题。"
+            },
+            {
+              "message": "账户出现陌生设备登录",
+              "expected": "account_security",
+              "predicted": "account_security",
+              "confidence": 0.9062873045648149,
+              "reasoning": "用户反馈账户出现陌生设备登录，属于账户安全风险问题。"
+            },
+            {
+              "message": "我的API Key可能泄露了",
+              "expected": "account_security",
+              "predicted": "account_security",
+              "confidence": 0.817069522179333,
+              "reasoning": "用户表示API Key可能泄露，属于账户安全或凭证泄露问题。"
+            },
+            {
+              "message": "怀疑账号被盗",
+              "expected": "account_security",
+              "predicted": "account_security",
+              "confidence": 0.9200057890139206,
+              "reasoning": "用户明确表示怀疑账号被盗，属于账号安全类问题。"
+            },
+            {
+              "message": "有人未经授权访问我的账户",
+              "expected": "account_security",
+              "predicted": "account_security",
+              "confidence": 0.9032545231715594,
+              "reasoning": "用户反映账户被未经授权访问，属于账户安全事件。"
+            },
+            {
+              "message": "需要报告账号安全事件",
+              "expected": "account_security",
+              "predicted": "account_security",
+              "confidence": 0.8673868760371289,
+              "reasoning": "用户明确表示需要报告账号安全事件，匹配账户安全意图。"
+            },
+            {
+              "message": "登录一直返回401",
+              "expected": "technical_login",
+              "predicted": "technical_login",
+              "confidence": 0.9297059967108364,
+              "reasoning": "用户明确描述登录时持续返回401，属于登录技术故障。"
+            },
+            {
+              "message": "认证Token过期不能登录",
+              "expected": "technical_login",
+              "predicted": "technical_login",
+              "confidence": 0.8209534050864791,
+              "reasoning": "用户因认证Token过期导致无法登录，属于登录故障问题。"
+            },
+            {
+              "message": "第三方授权失效导致登录失败",
+              "expected": "technical_login",
+              "predicted": "technical_login",
+              "confidence": 0.8774556149096798,
+              "reasoning": "用户描述第三方授权失效导致登录失败，属于登录技术故障。"
+            },
+            {
+              "message": "登录接口403权限不足",
+              "expected": "technical_login",
+              "predicted": "technical_login",
+              "confidence": 0.8200762780367523,
+              "reasoning": "用户反馈登录接口返回403权限不足，属于登录故障类技术问题。"
+            },
+            {
+              "message": "账户登录认证失败怎么排查",
+              "expected": "technical_login",
+              "predicted": "technical_login",
+              "confidence": 0.8342371255119332,
+              "reasoning": "用户询问账户登录认证失败的排查方法，属于登录技术故障问题。"
+            },
+            {
+              "message": "页面持续报500错误",
+              "expected": "technical_crash",
+              "predicted": "technical_crash",
+              "confidence": 0.9532318939981329,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "应用打开就闪退",
+              "expected": "technical_crash",
+              "predicted": "technical_crash",
+              "confidence": 0.9113557564361888,
+              "reasoning": "用户描述应用打开后立即闪退，属于应用崩溃类技术问题。"
+            },
+            {
+              "message": "服务端接口崩溃了",
+              "expected": "technical_crash",
+              "predicted": "technical_crash",
+              "confidence": 0.8736935736036148,
+              "reasoning": "用户明确反馈服务端接口出现崩溃故障，属于技术崩溃类问题。"
+            },
+            {
+              "message": "客户端频繁crash",
+              "expected": "technical_crash",
+              "predicted": "technical_crash",
+              "confidence": 0.8896289356605952,
+              "reasoning": "用户描述客户端频繁崩溃，匹配应用崩溃类技术问题。"
+            },
+            {
+              "message": "系统运行时一直报500",
+              "expected": "technical_crash",
+              "predicted": "technical",
+              "confidence": 0.8454178411259973,
+              "reasoning": "LLM 失败"
+            },
+            {
+              "message": "我要转人工客服",
+              "expected": "human_handoff",
+              "predicted": "human_handoff",
+              "confidence": 0.9632405192096021,
+              "reasoning": "用户明确要求转人工客服，匹配人工转接意图。"
+            },
+            {
+              "message": "不要机器人，找人工",
+              "expected": "human_handoff",
+              "predicted": "human_handoff",
+              "confidence": 0.9024127584518882,
+              "reasoning": "用户明确拒绝机器人并要求转人工客服。"
+            },
+            {
+              "message": "请直接人工接待",
+              "expected": "human_handoff",
+              "predicted": "human_handoff",
+              "confidence": 0.8559262383357944,
+              "reasoning": "用户明确要求直接转人工接待，应识别为人工转接意图。"
+            },
+            {
+              "message": "找真人客服帮我处理",
+              "expected": "human_handoff",
+              "predicted": "human_handoff",
+              "confidence": 0.8437004395250076,
+              "reasoning": "用户明确要求找真人客服处理，属于转人工意图。"
+            },
+            {
+              "message": "给我转到人工坐席",
+              "expected": "human_handoff",
+              "predicted": "human_handoff",
+              "confidence": 0.8536470323542473,
+              "reasoning": "用户明确要求转到人工坐席，匹配人工客服转接意图。"
+            },
+            {
+              "message": "紫色的风从时间背面走过",
+              "expected": "other",
+              "predicted": "other",
+              "confidence": 0.6649999999999999,
+              "reasoning": "用户消息为无实际语义的诗意表达，无法匹配任何客服业务意图。"
+            },
+            {
+              "message": "随便写一段没有业务诉求的文字",
+              "expected": "other",
+              "predicted": "other",
+              "confidence": 0.6859999999999999,
+              "reasoning": "用户消息只是要求随意写一段没有业务诉求的文字，未表达任何客服业务意图。"
+            },
+            {
+              "message": "蓝色三角形在唱歌",
+              "expected": "other",
+              "predicted": "other",
+              "confidence": 0.6649999999999999,
+              "reasoning": "该消息内容无明确客服业务含义，无法匹配任何现有意图。"
+            },
+            {
+              "message": "这是一条无明确意图的占位消息",
+              "expected": "other",
+              "predicted": "other",
+              "confidence": 0.6649999999999999,
+              "reasoning": "该消息明确表示无明确意图，属于占位内容，无法匹配具体业务意图。"
+            },
+            {
+              "message": "asdf qwer zxcv",
+              "expected": "other",
+              "predicted": "other",
+              "confidence": 0.6649999999999999,
+              "reasoning": "用户消息是无意义的随机字符，无法匹配任何具体客服意图。"
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "error": null,
+  "finished_at": 1795507759.279376
+}

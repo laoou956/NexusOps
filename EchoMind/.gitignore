@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+
+# Runtime Data & Logs (keep data/knowledge, data/demo_docs, data/deeprag_testdata, data/eval/baseline.json & reports)
+logs/
+data/chroma/
+data/eval/history/
+data/eval/nexusops_stage4_reports/*/details.jsonl
+*.sqlite3
+
+# Personal Notes
+wiki/
+
+# IDE & OS
+.idea/
+.vscode/
+*.swp
+*.swo
+*.bak
+.DS_Store
+Thumbs.db

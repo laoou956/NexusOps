@@ -1,0 +1,49 @@
+llm:
+  base_url: http://localhost:11434/v1
+  model: qwen2.5
+  timeout: 120
+embedding:
+  base_url: http://localhost:11434
+  model: nomic-embed-text
+  dimension: 768
+vector_store:
+  uri: http://localhost:19530
+  collection_prefix: deeprag_py_
+chunker:
+  strategy: parent_child
+  max_size: 800
+  overlap: 50
+  min_size: 80
+  semantic_threshold: 0.55
+  parent_size: 1000
+  child_size: 250
+  child_overlap: 30
+retriever:
+  strategy: hybrid
+  candidate_k: 20
+  final_top_k: 5
+  score_threshold: 0.3
+  rrf_k: 60
+  dynamic_weights: true
+query_engine:
+  rewrite: true
+  hyde: true
+  multi_query: true
+  decomposition: true
+  multi_query_count: 3
+  max_sub_queries: 4
+reranker:
+  strategy: llm
+  model: qwen2.5
+generator:
+  citation: true
+  hallucination_detection: true
+  max_context_chars: 6000
+evaluation:
+  dataset_path: evaluation/eval_set.json
+  report_path: evaluation/reports
+observability:
+  enabled: true
+  color: auto
+  verbose: false
+  max_content_length: 800

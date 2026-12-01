@@ -1,0 +1,11 @@
+# Optional evaluation environment; keep separate from production dependencies.
+ragas==0.4.4
+openai==2.14.0
+instructor==1.14.4
+langchain-openai==1.1.0
+langchain==1.0.8
+langchain-core==1.1.0
+langchain-community==0.4.1
+datasets==4.4.1
+huggingface-hub==0.36.0
+pydantic==2.12.5

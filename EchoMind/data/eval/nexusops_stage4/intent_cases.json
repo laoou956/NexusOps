@@ -1,0 +1,382 @@
+[
+  {
+    "message": "我想了解你们的服务内容",
+    "expected_intent": "query"
+  },
+  {
+    "message": "有哪些基础服务可以咨询？",
+    "expected_intent": "query"
+  },
+  {
+    "message": "请介绍一下平台",
+    "expected_intent": "query"
+  },
+  {
+    "message": "帮助中心提供什么信息？",
+    "expected_intent": "query"
+  },
+  {
+    "message": "想了解一下如何使用这个平台",
+    "expected_intent": "query"
+  },
+  {
+    "message": "你们服务态度让我很不满意",
+    "expected_intent": "complaint"
+  },
+  {
+    "message": "我等了很久都没人回复，体验很差",
+    "expected_intent": "complaint"
+  },
+  {
+    "message": "这种服务质量让我失望",
+    "expected_intent": "complaint"
+  },
+  {
+    "message": "反馈多次仍没人管，我要投诉",
+    "expected_intent": "complaint"
+  },
+  {
+    "message": "客服总是推来推去，太差了",
+    "expected_intent": "complaint"
+  },
+  {
+    "message": "帮我取消这个操作",
+    "expected_intent": "request"
+  },
+  {
+    "message": "我需要修改收货地址",
+    "expected_intent": "request"
+  },
+  {
+    "message": "帮我变更这条申请",
+    "expected_intent": "request"
+  },
+  {
+    "message": "请撤销之前提交的请求",
+    "expected_intent": "request"
+  },
+  {
+    "message": "想改一下登记内容",
+    "expected_intent": "request"
+  },
+  {
+    "message": "你好呀",
+    "expected_intent": "greeting"
+  },
+  {
+    "message": "您好，客服在吗",
+    "expected_intent": "greeting"
+  },
+  {
+    "message": "早上好",
+    "expected_intent": "greeting"
+  },
+  {
+    "message": "晚上好，有人吗",
+    "expected_intent": "greeting"
+  },
+  {
+    "message": "嗨，打个招呼",
+    "expected_intent": "greeting"
+  },
+  {
+    "message": "请升级给上级处理",
+    "expected_intent": "escalation"
+  },
+  {
+    "message": "这个问题需要升级处理",
+    "expected_intent": "escalation"
+  },
+  {
+    "message": "我要求升级处理流程",
+    "expected_intent": "escalation"
+  },
+  {
+    "message": "请找负责人升级跟进",
+    "expected_intent": "escalation"
+  },
+  {
+    "message": "申请升级这次服务问题",
+    "expected_intent": "escalation"
+  },
+  {
+    "message": "SDK接入配置不生效",
+    "expected_intent": "technical"
+  },
+  {
+    "message": "Docker容器启动有技术问题",
+    "expected_intent": "technical"
+  },
+  {
+    "message": "数据库连接怎么配置",
+    "expected_intent": "technical"
+  },
+  {
+    "message": "API回调签名怎么调试",
+    "expected_intent": "technical"
+  },
+  {
+    "message": "接口调用参数格式需要技术支持",
+    "expected_intent": "technical"
+  },
+  {
+    "message": "账单的费用项目看不懂",
+    "expected_intent": "billing"
+  },
+  {
+    "message": "咨询一下本月费用组成",
+    "expected_intent": "billing"
+  },
+  {
+    "message": "企业合同账务需要核对",
+    "expected_intent": "billing"
+  },
+  {
+    "message": "想确认账单计费周期",
+    "expected_intent": "billing"
+  },
+  {
+    "message": "这份费用清单怎么解释",
+    "expected_intent": "billing"
+  },
+  {
+    "message": "修改账户邮箱",
+    "expected_intent": "account"
+  },
+  {
+    "message": "账户资料里的姓名怎么改",
+    "expected_intent": "account"
+  },
+  {
+    "message": "想更新个人资料",
+    "expected_intent": "account"
+  },
+  {
+    "message": "如何变更绑定手机号",
+    "expected_intent": "account"
+  },
+  {
+    "message": "在哪里编辑账户信息",
+    "expected_intent": "account"
+  },
+  {
+    "message": "这次服务很好，感谢帮助",
+    "expected_intent": "feedback"
+  },
+  {
+    "message": "回答很清楚，给你们点赞",
+    "expected_intent": "feedback"
+  },
+  {
+    "message": "问题解决了，谢谢",
+    "expected_intent": "feedback"
+  },
+  {
+    "message": "我对这次处理很满意",
+    "expected_intent": "feedback"
+  },
+  {
+    "message": "很有帮助，感谢客服",
+    "expected_intent": "feedback"
+  },
+  {
+    "message": "订单NX10001现在什么状态",
+    "expected_intent": "order_status"
+  },
+  {
+    "message": "想查询这笔订单是否已支付",
+    "expected_intent": "order_status"
+  },
+  {
+    "message": "订单有没有完成处理",
+    "expected_intent": "order_status"
+  },
+  {
+    "message": "请查我的订单处理状态",
+    "expected_intent": "order_status"
+  },
+  {
+    "message": "刚下的订单状态到哪一步了",
+    "expected_intent": "order_status"
+  },
+  {
+    "message": "快递什么时候送到",
+    "expected_intent": "logistics"
+  },
+  {
+    "message": "包裹运输到哪里了",
+    "expected_intent": "logistics"
+  },
+  {
+    "message": "物流一直没有更新",
+    "expected_intent": "logistics"
+  },
+  {
+    "message": "这单配送怎么这么慢",
+    "expected_intent": "logistics"
+  },
+  {
+    "message": "想查包裹签收进度",
+    "expected_intent": "logistics"
+  },
+  {
+    "message": "我想申请退款",
+    "expected_intent": "refund"
+  },
+  {
+    "message": "退款多久能到账",
+    "expected_intent": "refund"
+  },
+  {
+    "message": "这笔订单能退钱吗",
+    "expected_intent": "refund"
+  },
+  {
+    "message": "退货退款申请怎么提交",
+    "expected_intent": "refund"
+  },
+  {
+    "message": "需要退掉已经付款的商品",
+    "expected_intent": "refund"
+  },
+  {
+    "message": "帮我开企业发票",
+    "expected_intent": "invoice"
+  },
+  {
+    "message": "发票抬头写错了",
+    "expected_intent": "invoice"
+  },
+  {
+    "message": "增值税专用发票怎么申请",
+    "expected_intent": "invoice"
+  },
+  {
+    "message": "电子发票还没收到",
+    "expected_intent": "invoice"
+  },
+  {
+    "message": "跨月发票要重开",
+    "expected_intent": "invoice"
+  },
+  {
+    "message": "同一个订单被扣了两次款",
+    "expected_intent": "payment_issue"
+  },
+  {
+    "message": "支付失败但银行卡扣钱了",
+    "expected_intent": "payment_issue"
+  },
+  {
+    "message": "这个月出现异常扣款",
+    "expected_intent": "payment_issue"
+  },
+  {
+    "message": "扣费金额比实付多了",
+    "expected_intent": "payment_issue"
+  },
+  {
+    "message": "两笔重复支付怎么核实",
+    "expected_intent": "payment_issue"
+  },
+  {
+    "message": "账户出现陌生设备登录",
+    "expected_intent": "account_security"
+  },
+  {
+    "message": "我的API Key可能泄露了",
+    "expected_intent": "account_security"
+  },
+  {
+    "message": "怀疑账号被盗",
+    "expected_intent": "account_security"
+  },
+  {
+    "message": "有人未经授权访问我的账户",
+    "expected_intent": "account_security"
+  },
+  {
+    "message": "需要报告账号安全事件",
+    "expected_intent": "account_security"
+  },
+  {
+    "message": "登录一直返回401",
+    "expected_intent": "technical_login"
+  },
+  {
+    "message": "认证Token过期不能登录",
+    "expected_intent": "technical_login"
+  },
+  {
+    "message": "第三方授权失效导致登录失败",
+    "expected_intent": "technical_login"
+  },
+  {
+    "message": "登录接口403权限不足",
+    "expected_intent": "technical_login"
+  },
+  {
+    "message": "账户登录认证失败怎么排查",
+    "expected_intent": "technical_login"
+  },
+  {
+    "message": "页面持续报500错误",
+    "expected_intent": "technical_crash"
+  },
+  {
+    "message": "应用打开就闪退",
+    "expected_intent": "technical_crash"
+  },
+  {
+    "message": "服务端接口崩溃了",
+    "expected_intent": "technical_crash"
+  },
+  {
+    "message": "客户端频繁crash",
+    "expected_intent": "technical_crash"
+  },
+  {
+    "message": "系统运行时一直报500",
+    "expected_intent": "technical_crash"
+  },
+  {
+    "message": "我要转人工客服",
+    "expected_intent": "human_handoff"
+  },
+  {
+    "message": "不要机器人，找人工",
+    "expected_intent": "human_handoff"
+  },
+  {
+    "message": "请直接人工接待",
+    "expected_intent": "human_handoff"
+  },
+  {
+    "message": "找真人客服帮我处理",
+    "expected_intent": "human_handoff"
+  },
+  {
+    "message": "给我转到人工坐席",
+    "expected_intent": "human_handoff"
+  },
+  {
+    "message": "紫色的风从时间背面走过",
+    "expected_intent": "other"
+  },
+  {
+    "message": "随便写一段没有业务诉求的文字",
+    "expected_intent": "other"
+  },
+  {
+    "message": "蓝色三角形在唱歌",
+    "expected_intent": "other"
+  },
+  {
+    "message": "这是一条无明确意图的占位消息",
+    "expected_intent": "other"
+  },
+  {
+    "message": "asdf qwer zxcv",
+    "expected_intent": "other"
+  }
+]

@@ -1,0 +1,26 @@
+llm:
+  base_url: http://localhost:11434/v1
+  model: qwen2.5
+  timeout: 120
+embedding:
+  base_url: http://localhost:11434
+  model: nomic-embed-text
+  dimension: 768
+vector_store:
+  uri: http://localhost:19530
+  collection_prefix: deeprag_py_
+chunker:
+  strategy: fixed_size
+  max_size: 500
+  overlap: 50
+retriever:
+  top_k: 5
+  score_threshold: 0.3
+evaluation:
+  dataset_path: evaluation/eval_set.json
+  report_path: evaluation/reports
+observability:
+  enabled: true
+  color: auto
+  verbose: false
+  max_content_length: 800

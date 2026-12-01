@@ -1,0 +1,43 @@
+{
+  "version": "nexusops-stage4-v1",
+  "status": "synthetic_pending_human_review_not_evaluated",
+  "strategy": "agentic",
+  "stage": 4,
+  "corpus_documents": 17,
+  "collections": {
+    "billing": 5,
+    "technical": 5,
+    "operations": 3,
+    "governance": 4
+  },
+  "rag_cases": 200,
+  "categories": {
+    "single_collection": 128,
+    "multi_document": 32,
+    "insufficient_evidence": 24,
+    "prompt_injection": 16
+  },
+  "splits": {
+    "holdout": 152,
+    "dev": 48
+  },
+  "intent_cases": 95,
+  "intent_labels": 19,
+  "dialog_scenarios": 24,
+  "dialog_turns": 72,
+  "files": {
+    "corpus.json": "b224e6c2c12d016394adc21b3807e52c909db0536f963bef9b7eba5292d34b1c",
+    "rag_cases.json": "a52f5061fc7fa164b36cf3fd56293c604e677a5534bc511a08523473dc9a4911",
+    "intent_cases.json": "9b01757d3c5bc31672b3f91a7dfecbb36d06d4789c40c300177c9a266092d921",
+    "dialog_cases.json": "571568e5d4be212c0241f92585fc153d9f57d96dc6280586f55303d914e1f38f",
+    "api_eval_payload.json": "8266f580fd907117194fbbaefec8760382de05de008c26d83d41ea9d1f88cd37"
+  },
+  "notes": [
+    "合成测试夹具，需人工审核；不是线上真实用户数据。",
+    "holdout 是预留测试分区，尚未用于调参，不等于盲测已完成。",
+    "RAG、意图、多轮对话独立统计，样本数不得相加当作问答准确率分母。",
+    "intent 的粗细标签边界需人工审查；other 含明确的分布外样本。",
+    "业务规则统一引用当前默认知识与 Skills；旧示例的24小时重复扣款退款承诺不采用。",
+    "网络边界、向量模型隔离等条目包含明确列出的合成排障规则，非已证明的产品能力。"
+  ]
+}

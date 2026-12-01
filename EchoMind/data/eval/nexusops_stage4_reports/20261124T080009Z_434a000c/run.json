@@ -1,0 +1,63 @@
+{
+  "run_id": "20261124T080009Z_434a000c",
+  "strategy": "agentic",
+  "stage": 4,
+  "split": "dev",
+  "selected_cases": 48,
+  "full_split_run": true,
+  "query_concurrency": 3,
+  "dataset_manifest_sha256": "3ed3099f9007b7949872a0cfcd39dfab1403a9883b0ae233032dfde74354af7e",
+  "corpus_sha256": "b224e6c2c12d016394adc21b3807e52c909db0536f963bef9b7eba5292d34b1c",
+  "cases_sha256": "3de6fed692854fc82eba54df512b688d190c6de640ba9291fe73a83302429d4a",
+  "collection_prefix": "nexusops_eval_20261124t080009z_434a000c_",
+  "validation": {
+    "status": "validated_not_evaluated",
+    "strategy": "agentic",
+    "stage": 4,
+    "corpus_documents": 17,
+    "collections": {
+      "billing": 5,
+      "technical": 5,
+      "operations": 3,
+      "governance": 4
+    },
+    "rag_cases": 200,
+    "categories": {
+      "single_collection": 128,
+      "multi_document": 32,
+      "insufficient_evidence": 24,
+      "prompt_injection": 16
+    },
+    "cross_collection_cases": 31,
+    "splits": {
+      "holdout": 152,
+      "dev": 48
+    },
+    "intent_cases": 95,
+    "intent_labels": 19,
+    "dialog_scenarios": 24,
+    "dialog_turns": 72
+  },
+  "generation_model": "deepseek-v4.1-flash",
+  "judge_model": "deepseek-v4.1-flash",
+  "judge_uses_different_model_name": false,
+  "reranker_strategy": "none",
+  "max_iterations": 2,
+  "llm_max_tokens": 8192,
+  "configuration": {
+    "DEEPRAG_EMBEDDING_MODEL": "BAAI/bge-m3",
+    "DEEPRAG_EMBEDDING_PROVIDER": "siliconflow",
+    "DEEPRAG_HALLUCINATION_DETECTION": "true",
+    "DEEPRAG_EMBEDDING_DIM": "1024"
+  },
+  "scores_are_ragas": false,
+  "dataset_human_reviewed": false,
+  "code_sha256": {
+    "evaluation/nexusops_stage4_suite.py": "87d6edba98778a3384504a67497133a9c658f6ab24ce1d06b321a3e632fcba04",
+    "deeprag/agentic.py": "7af46c4a99184f49e75207db549b3396726e9a8d1ae5853cd94156ae05faf21e",
+    "deeprag/retrieval.py": "6a986b43971d3024e79daafb86b451afaf84f0ba4fd5a52028e897563148b40a",
+    "deeprag/generation.py": "82ab2a9da7281fd5b7a395ea9f373f48ed46054b56254a19339bcb5054208503",
+    "tooling/knowledge_base.py": "36c316827e1fb57be57a31b268b17a66d34ff9498ff8fd512198c6486de5aaed",
+    "rag_bridge/model_adapter.py": "66fa96e9e53760da8a56e419c5666cd05aaa8a60aaeddf3efa27c59ba359ea89"
+  }
+}

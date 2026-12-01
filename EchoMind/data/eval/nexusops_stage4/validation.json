@@ -1,0 +1,28 @@
+{
+  "status": "validated_not_evaluated",
+  "strategy": "agentic",
+  "stage": 4,
+  "corpus_documents": 17,
+  "collections": {
+    "billing": 5,
+    "technical": 5,
+    "operations": 3,
+    "governance": 4
+  },
+  "rag_cases": 200,
+  "categories": {
+    "single_collection": 128,
+    "multi_document": 32,
+    "insufficient_evidence": 24,
+    "prompt_injection": 16
+  },
+  "cross_collection_cases": 31,
+  "splits": {
+    "holdout": 152,
+    "dev": 48
+  },
+  "intent_cases": 95,
+  "intent_labels": 19,
+  "dialog_scenarios": 24,
+  "dialog_turns": 72
+}
